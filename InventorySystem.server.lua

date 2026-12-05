@@ -1,0 +1,27 @@
+-- LAST SIGNAL
+-- Inventory System
+
+local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    local inventory = Instance.new("Folder")
+    inventory.Name = "Inventory"
+    inventory.Parent = player
+
+    local items = {
+        "Wood",
+        "Stone",
+        "CannedFood",
+        "Water",
+        "Metal"
+    }
+
+    for _, itemName in ipairs(items) do
+        local item = Instance.new("IntValue")
+        item.Name = itemName
+        item.Value = 0
+        item.Parent = inventory
+    end
+
+    print(player.Name .. " inventory created!")
+end)
