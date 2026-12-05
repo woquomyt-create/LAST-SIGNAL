@@ -1,0 +1,36 @@
+
+-- LAST SIGNAL
+-- Survival System
+
+local Players = game:GetService("Players")
+
+local UPDATE_TIME = 5
+local HUNGER_LOSS = 1
+local THIRST_LOSS = 2
+
+while true do
+    task.wait(UPDATE_TIME)
+
+    for _, player in ipairs(Players:GetPlayers()) do
+        local stats = player:FindFirstChild("SurvivalStats")
+
+        if stats then
+            local hunger = stats:FindFirstChild("Hunger")
+            local thirst = stats:FindFirstChild("Thirst")
+
+            if hunger and thirst then
+                hunger.Value = math.max(0, hunger.Value - HUNGER_LOSS)
+                thirst.Value = math.max(0, thirst.Value - THIRST_LOSS)
+
+                local character = player.Character
+                local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+
+                if humanoid then
+                    if hunger.Value <= 0 or thirst.Value <= 0 then
+                        humanoid:TakeDamage(5)
+                    end
+                end
+            end
+        end
+    end
+end
